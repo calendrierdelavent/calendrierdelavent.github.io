@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a0d4c8">
+  <title>En avant la musique</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      background: #a0d4c8;
+      color: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; background: #a0d4c8; }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      background: #a0d4c8;
+    }
+
+    .scene {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform-origin: center center;
+    }
+    .scene-base {
+      animation: paysage-parallaxe 6.4s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .scene-snowbank {
+      animation: neige-parallaxe 6.4s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .scene-reindeer {
+      animation: renne-parallaxe 6.4s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes paysage-parallaxe {
+      from { transform: scale(1.035) translate3d(0, 0, 0); }
+      to { transform: scale(1.035) translate3d(1%, 0, 0); }
+    }
+    @keyframes neige-parallaxe {
+      from { transform: scale(1.035) translate3d(0, 0, 0); }
+      to { transform: scale(1.035) translate3d(-1.4%, 0, 0); }
+    }
+    @keyframes renne-parallaxe {
+      from { transform: scale(1.035) translate3d(0, 0, 0); }
+      to { transform: scale(1.035) translate3d(-3.2%, 0, 0); }
+    }
+
+    #snow {
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: min(100%, 520px);
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: grid;
+      width: min(88%, 410px);
+      grid-template-columns: 50px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto;
+      padding: 3px 4px 5px;
+    }
+    .bubble-button {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 62%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, rgb(255 255 255 / 39%), transparent 58%), rgb(255 255 255 / 19%);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 5px 18px rgb(52 89 78 / 12%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      backdrop-filter: blur(12px) saturate(160%);
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .bubble-button:hover:not(:disabled) { background-color: rgb(255 255 255 / 28%); }
+    .bubble-button:active:not(:disabled) { transform: scale(.94); }
+    .bubble-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .page-title {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(20px, 5.7vw, 25px);
+      font-weight: 620;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      text-shadow: 0 2px 12px rgb(38 75 65 / 25%);
+    }
+
+    .wheel {
+      position: relative;
+      width: 100%;
+      height: min(72svh, 660px);
+      min-height: 350px;
+      margin: auto 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      perspective: 700px;
+      overscroll-behavior: contain;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+      mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+    }
+    .wheel::-webkit-scrollbar { display: none; }
+    .track-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      transform-style: preserve-3d;
+    }
+    .track {
+      display: grid;
+      width: min(88%, 410px);
+      min-height: 57px;
+      grid-template-columns: 30px minmax(0, 1fr) 35px;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto;
+      padding: 7px 10px;
+      border: 1px solid rgb(255 255 255 / 61%);
+      border-radius: 18px;
+      background: radial-gradient(120% 100% at 18% 0%, rgb(255 255 255 / 25%), transparent 60%), linear-gradient(125deg, rgb(255 255 255 / 19%), rgb(255 255 255 / 9%) 52%, rgb(205 248 255 / 15%));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 48%), inset 0 -10px 24px rgb(184 240 235 / 8%), 0 5px 18px rgb(52 89 78 / 8%);
+      -webkit-backdrop-filter: blur(13px) saturate(165%) contrast(1.035);
+      backdrop-filter: blur(13px) saturate(165%) contrast(1.035);
+      scroll-snap-align: center;
+      transform: translateZ(0) scale(.93);
+      opacity: .76;
+      transition: transform 190ms cubic-bezier(.2,.8,.2,1), opacity 190ms ease, background 190ms ease, border-color 190ms ease;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+    .track::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(112deg, transparent 8%, rgb(255 255 255 / 0%) 33%, rgb(255 255 255 / 18%) 45%, rgb(190 240 255 / 15%) 49%, rgb(251 220 255 / 11%) 53%, transparent 68%);
+      content: "";
+      opacity: .35;
+      pointer-events: none;
+      transform: translateX(-24%);
+      transition: opacity 240ms ease, transform 500ms cubic-bezier(.2,.8,.2,1);
+    }
+    .track > * { position: relative; z-index: 1; }
+    .track.is-center::before { opacity: .8; transform: translateX(14%); }
+    .track.is-center {
+      border-color: rgb(255 255 255 / 73%);
+      background: radial-gradient(130% 100% at 18% 0%, rgb(255 255 255 / 34%), transparent 60%), linear-gradient(125deg, rgb(255 255 255 / 29%), rgb(255 255 255 / 14%) 52%, rgb(205 248 255 / 22%));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 62%), inset 0 -12px 24px rgb(184 240 235 / 12%), 0 8px 24px rgb(75 116 102 / 12%);
+    }
+    .track.is-current { border-color: rgb(255 255 255 / 78%); }
+    .number { color: rgb(255 255 255 / 94%); font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; }
+    .track-copy { min-width: 0; }
+    .track-title { overflow: hidden; margin: 0; color: #fff; font-size: 13px; font-weight: 570; letter-spacing: .01em; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 8px rgb(20 58 51 / 28%); }
+    .track-detail { margin: 3px 0 0; color: rgb(255 255 255 / 88%); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .track-play, .icon-button {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 58%);
+      border-radius: 50%;
+      background: rgb(255 255 255 / 17%);
+      color: #fff;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(7px) saturate(125%);
+      backdrop-filter: blur(7px) saturate(125%);
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    .track-play:hover, .icon-button:hover { background: rgb(255 255 255 / 30%); }
+    .track-play:active, .icon-button:active { transform: scale(.95); }
+    .track-play:disabled { opacity: .3; cursor: default; }
+    .track.is-empty { background: rgb(255 255 255 / 10%); border-color: rgb(255 255 255 / 34%); }
+    .track.is-empty .track-title, .track.is-empty .track-detail { opacity: .7; }
+    .track.is-available .track-title { font-weight: 650; }
+    .track-play svg, .icon-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .player {
+      position: fixed;
+      z-index: 5;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: max(12px, env(safe-area-inset-left));
+      width: min(365px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 9px 11px 7px;
+      border: 1px solid rgb(255 255 255 / 65%);
+      border-radius: 17px;
+      background: radial-gradient(130% 100% at 18% 0%, rgb(255 255 255 / 25%), transparent 60%), linear-gradient(125deg, rgb(255 255 255 / 19%), rgb(255 255 255 / 10%) 56%, rgb(205 248 255 / 16%));
+      color: #fff;
+      text-shadow: 0 1px 7px rgb(20 58 51 / 22%);
+      box-shadow: 0 9px 24px rgb(28 54 49 / 10%), inset 0 1px 0 rgb(255 255 255 / 45%);
+      -webkit-backdrop-filter: blur(17px) saturate(165%) contrast(1.03);
+      backdrop-filter: blur(17px) saturate(165%) contrast(1.03);
+      animation: player-in 240ms ease-out both;
+    }
+    .player[hidden] { display: none; }
+    @keyframes player-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .player-top { display: grid; grid-template-columns: minmax(0, 1fr) 29px; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .now-label { display: block; margin-bottom: 1px; color: rgb(255 255 255 / 88%); font-size: 8px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+    .now-title { overflow: hidden; margin: 0; font-size: 11px; font-weight: 620; text-overflow: ellipsis; white-space: nowrap; }
+    .player .icon-button { width: 29px; height: 29px; }
+    .progress-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; align-items: center; gap: 6px; color: rgb(255 255 255 / 94%); font-size: 9px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; height: 13px; margin: 0; accent-color: #fff; cursor: pointer; }
+    .player-controls { display: flex; align-items: center; justify-content: center; gap: 11px; margin-top: 2px; }
+    .player-controls .icon-button { width: 27px; height: 27px; border: 0; background: transparent; }
+    .player-controls .main-play { width: 31px; height: 31px; background: rgb(255 255 255 / 17%); }
+
+    @media (min-width: 600px) {
+      main { padding-right: 18px; padding-left: 18px; }
+      .track-list { grid-template-columns: 1fr 1fr; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      #snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="scene" aria-hidden="true">
+    <img class="scene-layer scene-base" src="layer-fond.png" alt="">
+    <img class="scene-layer scene-reindeer" src="layer-renne.png" alt="">
+    <img class="scene-layer scene-snowbank" src="layer-neige.png" alt="">
+  </div>
+  <main>
+    <header class="topbar">
+      <button class="bubble-button" id="cycle-control" type="button" aria-label="Lancer la lecture dans l’ordre" title="Lecture dans l’ordre">
+        <svg id="cycle-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      </button>
+      <h1 class="page-title">En avant la musique</h1>
+    </header>
+    <div class="wheel" id="wheel" aria-label="Carrousel des morceaux">
+      <ol class="track-list" id="track-list" aria-label="Liste des 24 morceaux"></ol>
+    </div>
+  </main>
+  <aside class="player glass" id="player" aria-label="Lecteur audio" aria-live="polite" hidden>
+    <div class="player-top">
+      <div>
+        <span class="now-label">En cours de lecture</span>
+        <p class="now-title" id="now-title"></p>
+      </div>
+      <button class="icon-button" id="close-player" type="button" aria-label="Arrêter la lecture">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18.3 5.7-1.4-1.4L12 9.2 7.1 4.3 5.7 5.7 10.6 10.6l-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z" transform="translate(0 1)"/></svg>
+      </button>
+    </div>
+    <div class="progress-row">
+      <span id="elapsed">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Avancement de la lecture">
+      <span id="duration">0:00</span>
+    </div>
+    <div class="player-controls">
+      <button class="icon-button" id="previous" type="button" aria-label="Morceau précédent">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm3 7 10 7V5z"/></svg>
+      </button>
+      <button class="icon-button main-play" id="toggle-play" type="button" aria-label="Mettre en pause">
+        <svg id="toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+      </button>
+      <button class="icon-button" id="next" type="button" aria-label="Morceau suivant">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg>
+      </button>
+    </div>
+  </aside>
+  <audio id="audio" preload="metadata"></audio>
+
+  <script>
+    (() => {
+      const list = document.getElementById('track-list');
+      const wheel = document.getElementById('wheel');
+      const audio = document.getElementById('audio');
+      const player = document.getElementById('player');
+      const rows = [];
+      let current = -1;
+      let shuffle = false;
+      let phase = 0;
+      const cycleIcon = document.getElementById('cycle-icon');
+      const cycleControl = document.getElementById('cycle-control');
+      const icon = (paused) => paused
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 11 8-11 8V4Z"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="4.5" width="4" height="15" rx="1"/><rect x="13.5" y="4.5" width="4" height="15" rx="1"/></svg>';
+      const orderIcon = '<path d="M4 6h8M4 12h6M4 18h4"/><path d="m15 9 5 3-5 3V9Z"/>';
+      const shuffleIcon = '<path d="M3 7h3c5 0 7 10 12 10h3"/><path d="m18 14 3 3-3 3"/><path d="M3 17h3c2 0 3.4-1.6 4.7-3.4M14 9c1.2-1.2 2.4-2 4-2h3"/><path d="m18 4 3 3-3 3"/>';
+      const pauseIcon = '<rect x="6.5" y="4.5" width="4" height="15" rx="1"/><rect x="13.5" y="4.5" width="4" height="15" rx="1"/>';
+      function syncCycleControl() {
+        const icons = [orderIcon, shuffleIcon, pauseIcon];
+        const labels = ['Lancer la lecture dans l’ordre', 'Passer en lecture aléatoire', 'Mettre en pause'];
+        const titles = ['Lecture dans l’ordre', 'Lecture aléatoire', 'Pause'];
+        cycleIcon.innerHTML = icons[phase];
+        cycleControl.setAttribute('aria-label', labels[phase]);
+        cycleControl.title = titles[phase];
+      }
+      syncCycleControl();
+      function formatTime(value) {
+        if (!Number.isFinite(value) || value < 0) return '—:—';
+        const seconds = Math.floor(value);
+        return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+      }
+
+      const localTracks = [
+        { title: 'A Taste Of Honey', file: 'A Taste Of Honey.mp3' },
+        { title: 'Jacques Montagne — Canone', file: 'Jacques Montagne   Canone.mp3' }
+      ];
+      for (let i = 0; i < 24; i++) {
+        const number = String(i + 1).padStart(2, '0');
+        const source = localTracks[i];
+        const titleText = source?.title || `Morceau ${number}`;
+        const li = document.createElement('li');
+        li.className = `track${source ? ' is-available' : ' is-empty'}`;
+        li.innerHTML = `<span class="number">${number}</span><div class="track-copy"><p class="track-title"></p><p class="track-detail">${source ? 'Lecture disponible' : '—:—'}</p></div><button class="track-play" type="button" aria-label="${source ? 'Lire' : 'Morceau indisponible'} ${titleText}">${icon(true)}</button>`;
+        li.querySelector('.track-title').textContent = titleText;
+        const track = { index: i, src: source ? encodeURI(source.file) : '', duration: 0, title: li.querySelector('.track-title'), detail: li.querySelector('.track-detail'), button: li.querySelector('button'), li };
+        track.button.disabled = !track.src;
+        if (track.src) {
+          track.button.addEventListener('click', () => playTrack(i));
+          const metadata = new Audio();
+          metadata.preload = 'metadata';
+          metadata.addEventListener('loadedmetadata', () => {
+            track.duration = metadata.duration;
+            track.detail.textContent = formatTime(metadata.duration);
+          }, { once: true });
+          metadata.addEventListener('error', () => { track.detail.textContent = 'Fichier introuvable'; }, { once: true });
+          metadata.src = track.src;
+        }
+        list.append(li);
+        rows.push(track);
+      }
+
+      function centerPadding() {
+        const first = rows[0]?.li;
+        if (!first) return;
+        const pad = Math.max(0, (wheel.clientHeight - first.offsetHeight) / 2);
+        list.style.paddingBlock = `${pad}px`;
+        updateWheel();
+      }
+      let wheelFrame = 0;
+      function updateWheel() {
+        cancelAnimationFrame(wheelFrame);
+        wheelFrame = requestAnimationFrame(() => {
+          const center = wheel.getBoundingClientRect().top + wheel.clientHeight / 2;
+          let closest = 0;
+          let closestDistance = Infinity;
+          rows.forEach((track, i) => {
+            const rect = track.li.getBoundingClientRect();
+            const distance = rect.top + rect.height / 2 - center;
+            const normalized = Math.min(1, Math.abs(distance) / (wheel.clientHeight * .48));
+            const scale = 1.09 - normalized * .24;
+            const rotate = Math.max(-21, Math.min(21, distance / wheel.clientHeight * -52));
+            const opacity = .99 - normalized * .34;
+            track.li.style.transform = `rotateX(${rotate}deg) scale(${scale})`;
+            track.li.style.opacity = String(opacity);
+            track.li.classList.toggle('is-center', Math.abs(distance) < rect.height * .75);
+            if (Math.abs(distance) < closestDistance) { closestDistance = Math.abs(distance); closest = i; }
+          });
+          rows.forEach((track, i) => track.li.classList.toggle('is-focused', i === closest));
+        });
+      }
+      wheel.addEventListener('scroll', updateWheel, { passive: true });
+      window.addEventListener('resize', centerPadding, { passive: true });
+
+      function syncRows() {
+        rows.forEach((track, i) => {
+          track.li.classList.toggle('is-current', i === current && !player.hidden);
+          track.button.innerHTML = icon(!(i === current && !audio.paused));
+        });
+      }
+      async function playTrack(index) {
+        if (index < 0 || index >= rows.length) return;
+        const track = rows[index];
+        current = index;
+        track.li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        audio.src = track.src;
+        audio.load();
+        document.getElementById('now-title').textContent = track.title.textContent;
+        document.getElementById('elapsed').textContent = '0:00';
+        document.getElementById('duration').textContent = formatTime(track.duration);
+        document.getElementById('seek').value = 0;
+        try { await audio.play(); player.hidden = false; syncRows(); }
+        catch (_) { player.hidden = true; syncRows(); }
+      }
+      function playableIndices() { return rows.filter(track => track.src).map(track => track.index); }
+      function step(direction) {
+        const available = playableIndices();
+        if (!available.length) return;
+        if (shuffle && direction > 0) {
+          const choices = available.filter(index => index !== current);
+          playTrack(choices[Math.floor(Math.random() * choices.length)] ?? current);
+          return;
+        }
+        const position = available.indexOf(current);
+        const nextPosition = position < 0 ? 0 : (position + direction + available.length) % available.length;
+        playTrack(available[nextPosition]);
+      }
+
+      cycleControl.addEventListener('click', async () => {
+        if (phase === 0) {
+          shuffle = false;
+          phase = 1;
+          syncCycleControl();
+          if (current < 0 || audio.ended) await playTrack(playableIndices()[0]);
+          else if (audio.paused) { try { await audio.play(); } catch (_) {} }
+        } else if (phase === 1) {
+          // Change the next-track mode without interrupting the current song.
+          shuffle = true;
+          phase = 2;
+          syncCycleControl();
+        } else {
+          audio.pause();
+          shuffle = false;
+          phase = 0;
+          syncCycleControl();
+        }
+      });
+      requestAnimationFrame(centerPadding);
+      document.getElementById('previous').addEventListener('click', () => step(-1));
+      document.getElementById('next').addEventListener('click', () => step(1));
+      document.getElementById('toggle-play').addEventListener('click', async () => {
+        if (audio.paused) { try { await audio.play(); } catch (_) {} } else audio.pause();
+      });
+      document.getElementById('close-player').addEventListener('click', () => { audio.pause(); audio.currentTime = 0; player.hidden = true; syncRows(); });
+      document.getElementById('seek').addEventListener('input', event => {
+        if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(event.target.value) / 1000;
+      });
+      audio.addEventListener('loadedmetadata', () => {
+        if (current < 0) return;
+        rows[current].duration = audio.duration;
+        rows[current].detail.textContent = formatTime(audio.duration);
+        document.getElementById('duration').textContent = formatTime(audio.duration);
+      });
+      audio.addEventListener('play', () => { player.hidden = false; syncRows(); document.getElementById('toggle-icon').innerHTML = '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>'; document.getElementById('toggle-play').setAttribute('aria-label', 'Mettre en pause'); });
+      audio.addEventListener('pause', () => { syncRows(); document.getElementById('toggle-icon').innerHTML = '<path d="M8 5v14l11-7z"/>'; document.getElementById('toggle-play').setAttribute('aria-label', 'Reprendre la lecture'); });
+      audio.addEventListener('timeupdate', () => {
+        document.getElementById('elapsed').textContent = formatTime(audio.currentTime);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) document.getElementById('seek').value = Math.round(audio.currentTime / audio.duration * 1000);
+      });
+      audio.addEventListener('ended', () => {
+        const available = playableIndices();
+        const next = available.find(index => index > current);
+        if (shuffle && available.length > 1) step(1);
+        else if (next !== undefined) playTrack(next);
+        else { player.hidden = true; phase = 0; shuffle = false; syncCycleControl(); syncRows(); }
+      });
+    })();
+
+    (() => {
+      const canvas = document.getElementById('snow');
+      const context = canvas.getContext('2d');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, flakes = [], frame = 0;
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const count = Math.min(160, Math.max(58, Math.round(width * height / 5600)));
+        flakes = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() < .72 ? Math.random() * height * .42 : Math.random() * height, r: 1.2 + Math.random() * 2.3, speed: .34 + Math.random() * .72, sway: Math.random() * 7, alpha: .82 + Math.random() * .17 }));
+      }
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        for (const flake of flakes) {
+          context.beginPath(); context.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+          context.fillStyle = `rgba(255,255,255,${flake.alpha})`; context.fill();
+          if (!reduce) { flake.y += flake.speed; flake.x += Math.sin(flake.y / 75 + flake.sway) * .32; if (flake.y > height + 5) { flake.y = -5; flake.x = Math.random() * width; } }
+        }
+        if (!reduce) frame = requestAnimationFrame(draw);
+      }
+      resize(); draw();
+      window.addEventListener('resize', () => { cancelAnimationFrame(frame); resize(); draw(); }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
