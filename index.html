@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#a0d4c8">
   <title>En Avent la musique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -39,9 +42,10 @@
     }
     .scene-art {
       position: absolute;
-      inset: 0;
+      top: -5%;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: 105%;
       overflow: hidden;
     }
     .scene-layer {
@@ -105,76 +109,38 @@
       z-index: 20;
       display: flex;
       width: min(100%, 520px);
+      min-height: 52px;
       align-items: center;
       margin: 0 auto;
       padding: 3px 4px 5px;
     }
-    .topbar-spacer { flex: 1; }
-    .transport-controls { display: flex; align-items: center; gap: 8px; translate: -8px 0; }
-    .bubble-button {
-      position: relative;
-      z-index: 21;
-      display: grid;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border: 1px solid rgb(255 255 255 / 62%);
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 20%, rgb(255 255 255 / 39%), transparent 58%), rgb(255 255 255 / 19%);
-      color: #164b42;
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 62%), 0 5px 18px rgb(52 89 78 / 12%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
-      backdrop-filter: blur(12px) saturate(160%);
-      cursor: pointer;
-      pointer-events: auto;
-      touch-action: manipulation;
-      transition: background 160ms ease, transform 160ms ease;
-    }
-    .bubble-button:hover:not(:disabled) { background-color: rgb(255 255 255 / 28%); }
-    .bubble-button:active:not(:disabled) { transform: scale(.94); }
-    .bubble-button svg { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none; }
-    .bubble-button svg .cycle-play { fill: currentColor; stroke: none; }
-    .mode-button {
-      display: grid;
-      width: 32px;
-      height: 36px;
-      place-items: center;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: #667d77;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .mode-button:focus-visible { outline: 2px solid rgb(58 91 82 / 55%); outline-offset: 2px; }
-    .mode-button svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
     .page-title {
       position: absolute;
-      top: 9px;
+      top: 3px;
       left: 50%;
-      width: calc(100% - 116px);
+      width: calc(100% - 32px);
       margin: 0;
-      color: #174b42;
-      font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
-      font-size: clamp(21px, 5.7vw, 28px);
+      color: #fff;
+      font-family: "Mountains of Christmas", "Segoe Print", cursive;
+      font-size: clamp(28px, 7.5vw, 40px);
       font-weight: 700;
-      letter-spacing: -.045em;
+      letter-spacing: 0;
       text-align: center;
-      line-height: 1.08;
-      text-shadow: 0 1px 0 rgb(255 255 255 / 65%), 0 2px 12px rgb(255 255 255 / 18%);
+      line-height: 1;
+      -webkit-text-stroke: 5px #1d6b5c;
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 rgb(20 70 60 / 30%), 0 8px 18px rgb(20 70 60 / 22%);
       transform: translateX(-50%);
     }
 
     .wheel {
       position: relative;
       width: 100%;
-      height: min(58svh, 560px);
-      min-height: 300px;
-      margin: max(0px, calc(51.5svh - min(29svh, 280px) - 62px)) 0 0;
+      height: min(70svh, 650px);
+      min-height: 360px;
+      margin: max(0px, calc(46.5svh - min(35svh, 325px) - 62px)) 0 0;
       overflow-y: auto;
       overflow-x: hidden;
-      perspective: 700px;
       overscroll-behavior: contain;
       scroll-snap-type: y mandatory;
       touch-action: pan-y;
@@ -194,7 +160,7 @@
       display: grid;
       width: min(86%, 460px);
       min-height: 82px;
-      grid-template-columns: 25px minmax(0, 1fr) 40px;
+      grid-template-columns: 25px minmax(0, 1fr) 48px;
       align-items: center;
       gap: 10px;
       margin: 0 auto;
@@ -203,13 +169,13 @@
       border-radius: 18px;
       background: transparent;
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 48%), inset 0 -10px 24px rgb(184 240 235 / 8%), 0 5px 18px rgb(52 89 78 / 8%);
-      -webkit-backdrop-filter: blur(1px) saturate(155%) contrast(1.02);
-      backdrop-filter: blur(1px) saturate(155%) contrast(1.02);
-      backdrop-filter: blur(1px) saturate(160%) contrast(1.02);
+      -webkit-backdrop-filter: blur(4px) saturate(115%) contrast(1.01);
+      backdrop-filter: blur(4px) saturate(115%) contrast(1.01);
+      backdrop-filter: blur(4px) saturate(115%) contrast(1.01);
       scroll-snap-align: center;
       transform: translateZ(0) scale(.93);
       opacity: .76;
-      transition: transform 110ms cubic-bezier(.2,.8,.2,1), opacity 150ms ease, background 190ms ease, border-color 190ms ease;
+      transition: transform 150ms cubic-bezier(.22,.75,.3,1), opacity 160ms ease, background 190ms ease, border-color 190ms ease;
       will-change: transform, opacity;
       overflow: hidden;
     }
@@ -226,9 +192,9 @@
     .track > * { position: relative; z-index: 1; }
     .track.is-center::before { opacity: .95; }
     .track.is-center {
-      -webkit-backdrop-filter: blur(1.5px) saturate(160%) contrast(1.025);
-      backdrop-filter: blur(1.5px) saturate(160%) contrast(1.025);
-      backdrop-filter: blur(1.5px) saturate(165%) contrast(1.025);
+      -webkit-backdrop-filter: blur(5px) saturate(120%) contrast(1.015);
+      backdrop-filter: blur(5px) saturate(120%) contrast(1.015);
+      backdrop-filter: blur(5px) saturate(120%) contrast(1.015);
       border-color: rgb(255 255 255 / 73%);
       background: transparent;
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 62%), inset 0 -12px 24px rgb(184 240 235 / 12%), 0 8px 24px rgb(75 116 102 / 12%);
@@ -237,8 +203,8 @@
       border-color: rgb(255 255 255 / 82%);
       background: transparent;
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), inset 0 -12px 24px rgb(184 240 235 / 14%), 0 9px 26px rgb(54 91 83 / 14%);
-      -webkit-backdrop-filter: blur(2px) saturate(165%) contrast(1.03);
-      backdrop-filter: blur(2px) saturate(165%) contrast(1.03);
+      -webkit-backdrop-filter: blur(6px) saturate(125%) contrast(1.02);
+      backdrop-filter: blur(6px) saturate(125%) contrast(1.02);
     }
     .track.is-current::before { opacity: 1; }
     .number { color: #1d544a; font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; }
@@ -261,6 +227,7 @@
       backdrop-filter: blur(7px) saturate(125%);
       transition: background 150ms ease, transform 150ms ease;
     }
+    .track-play { width: 44px; height: 44px; touch-action: manipulation; }
     .track-play:hover, .icon-button:hover { background: rgb(255 255 255 / 30%); }
     .track-play:active, .icon-button:active { transform: scale(.95); }
     .track-play:disabled { opacity: .3; cursor: default; }
@@ -349,16 +316,7 @@
   </div>
   <main>
     <header class="topbar">
-      <span class="topbar-spacer" aria-hidden="true"></span>
       <h1 class="page-title">En Avent la musique !</h1>
-      <div class="transport-controls">
-        <button class="bubble-button" id="global-play" type="button" aria-label="Lancer la lecture">
-          <svg id="global-play-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
-        </button>
-        <button class="mode-button" id="mode-control" type="button" aria-label="Mode dans l’ordre" title="Mode dans l’ordre">
-          <svg id="mode-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
-        </button>
-      </div>
     </header>
     <div class="wheel" id="wheel" role="region" tabindex="0" aria-label="Carrousel des morceaux">
       <ol class="track-list" id="track-list" aria-label="Liste des 24 morceaux"></ol>
@@ -401,30 +359,9 @@
       const player = document.getElementById('player');
       const rows = [];
       let current = -1;
-      let shuffle = false;
-      const modeIcon = document.getElementById('mode-icon');
-      const modeControl = document.getElementById('mode-control');
-      const globalPlay = document.getElementById('global-play');
-      const globalPlayIcon = document.getElementById('global-play-icon');
       const icon = (paused) => paused
         ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 11 8-11 8V4Z"/></svg>'
         : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="4.5" width="4" height="15" rx="1"/><rect x="13.5" y="4.5" width="4" height="15" rx="1"/></svg>';
-      const orderIcon = '<path d="M4.5 6.5h7M4.5 12h5M4.5 17.5h3"/><path class="cycle-play" d="m14.5 8.5 6 3.5-6 3.5z"/>';
-      const shuffleIcon = '<path d="M3 7h3c5 0 7 10 12 10h3"/><path d="m18 14 3 3-3 3"/><path d="M3 17h3c2 0 3.4-1.6 4.7-3.4M14 9c1.2-1.2 2.4-2 4-2h3"/><path d="m18 4 3 3-3 3"/>';
-      function syncModeControl() {
-        modeIcon.innerHTML = shuffle ? shuffleIcon : orderIcon;
-        modeControl.setAttribute('aria-label', shuffle ? 'Mode aléatoire' : 'Mode dans l’ordre');
-        modeControl.title = shuffle ? 'Mode aléatoire' : 'Mode dans l’ordre';
-      }
-      function syncGlobalPlay() {
-        const playing = !audio.paused;
-        globalPlayIcon.innerHTML = playing
-          ? '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>'
-          : '<path d="m8 5 12 7-12 7V5Z"/>';
-        globalPlay.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Lancer la lecture');
-      }
-      syncModeControl();
-      syncGlobalPlay();
       function formatTime(value) {
         if (!Number.isFinite(value) || value < 0) return '—:—';
         const seconds = Math.floor(value);
@@ -496,7 +433,7 @@
       for (let i = 0; i < localTracks.length; i++) {
         const number = String(i + 1).padStart(2, '0');
         const source = localTracks[i];
-        const audioFile = ({ 2: 'audio-normalise/faure_berceuse-normalise.mp3', 3: 'audio-normalise/quand_jai_envie-normalise.mp3', 5: 'audio-normalise/grand_saint_nicolas-normalise.mp3', 6: 'audio-normalise/pirouette_cacahuète-normalise.mp3', 10: 'audio-normalise/emilie_oiseau-normalise.mp3', 11: 'audio-normalise/le_petit_quinquin-normalise.mp3', 13: 'audio-normalise/Sonate-poulenc-normalise.mp3' })[i] || '';
+        const audioFile = ({ 2: 'audio-normalise/faure_berceuse-normalise.mp3', 3: 'audio-normalise/quand_jai_envie-normalise.mp3', 5: 'audio-normalise/grand_saint_nicolas-normalise.mp3', 6: 'audio-normalise/pirouette_cacahuète-normalise.mp3', 10: 'audio-normalise/emilie_oiseau-normalise.mp3', 11: 'audio-normalise/le_petit_quinquin-normalise.mp3', 13: 'audio-normalise/Sonate-poulenc-normalise.mp3', 15: 'audio-normalise/peu_pour_etre_heureux-normalise.mp3', 16: 'audio-normalise/Bourvil La tendresse-normalise.mp3' })[i] || '';
         const hasAudio = Boolean(audioFile);
         const titleText = source.title;
         const li = document.createElement('li');
@@ -547,10 +484,9 @@
             const normalized = Math.min(1, Math.abs(distance) / (wheel.clientHeight * .62));
             const curve = Math.sin(normalized * Math.PI / 2);
             const scale = 1.05 - curve * .12;
-            const rotate = Math.sign(distance) * curve * 12;
             const offset = Math.sign(distance) * curve * 8;
             const opacity = Math.max(0, 1 - Math.pow(normalized, 1.6) * 1.15);
-            entry.li.style.transform = `translateX(${offset}px) rotateX(${rotate}deg) scale(${scale})`;
+            entry.li.style.transform = `translateX(${offset}px) scale(${scale})`;
             entry.li.style.zIndex = String(Math.round(100 * (1 - normalized)));
             entry.li.style.opacity = String(opacity);
             entry.li.classList.toggle('is-center', Math.abs(distance) < rect.height * .72);
@@ -588,7 +524,8 @@
         document.getElementById('now-note').textContent = track.noteText;
         document.getElementById('elapsed').textContent = '0:00';
         document.getElementById('duration').textContent = formatTime(track.duration);
-        document.getElementById('seek').value = 0;
+        const seek = document.getElementById('seek');
+        seek.value = 0;
         try { await audio.play(); player.hidden = false; syncRows(); }
         catch (_) { player.hidden = true; syncRows(); }
       }
@@ -596,28 +533,11 @@
       function step(direction) {
         const available = playableIndices();
         if (!available.length) return;
-        if (shuffle && direction > 0) {
-          const choices = available.filter(index => index !== current);
-          playTrack(choices[Math.floor(Math.random() * choices.length)] ?? current);
-          return;
-        }
         const position = available.indexOf(current);
         const nextPosition = position < 0 ? 0 : (position + direction + available.length) % available.length;
         playTrack(available[nextPosition]);
       }
 
-      modeControl.addEventListener('click', () => { shuffle = !shuffle; syncModeControl(); });
-      globalPlay.addEventListener('click', async () => {
-        if (!audio.paused) { audio.pause(); return; }
-        const available = playableIndices();
-        if (current < 0 || audio.ended) {
-          if (!available.length) return;
-          const index = shuffle ? available[Math.floor(Math.random() * available.length)] : available[0];
-          await playTrack(index);
-        } else {
-          try { await audio.play(); } catch (_) {}
-        }
-      });
       requestAnimationFrame(centerPadding);
       document.getElementById('previous').addEventListener('click', () => step(-1));
       document.getElementById('next').addEventListener('click', () => step(1));
@@ -637,21 +557,22 @@
       audio.addEventListener('play', () => {
         player.hidden = false;
         syncRows();
-        syncGlobalPlay();
         document.getElementById('toggle-icon').innerHTML = '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>';
         document.getElementById('toggle-play').setAttribute('aria-label', 'Mettre en pause');
       });
-      audio.addEventListener('pause', () => { syncRows(); syncGlobalPlay(); document.getElementById('toggle-icon').innerHTML = '<path d="M8 5v14l11-7z"/>'; document.getElementById('toggle-play').setAttribute('aria-label', 'Reprendre la lecture'); });
+      audio.addEventListener('pause', () => { syncRows(); document.getElementById('toggle-icon').innerHTML = '<path d="M8 5v14l11-7z"/>'; document.getElementById('toggle-play').setAttribute('aria-label', 'Reprendre la lecture'); });
       audio.addEventListener('timeupdate', () => {
         document.getElementById('elapsed').textContent = formatTime(audio.currentTime);
-        if (Number.isFinite(audio.duration) && audio.duration > 0) document.getElementById('seek').value = Math.round(audio.currentTime / audio.duration * 1000);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          const seek = document.getElementById('seek');
+          seek.value = Math.round(audio.currentTime / audio.duration * 1000);
+        }
       });
       audio.addEventListener('ended', () => {
         const available = playableIndices();
         const next = available.find(index => index > current);
-        if (shuffle && available.length > 1) step(1);
-        else if (next !== undefined) playTrack(next);
-        else { player.hidden = true; syncGlobalPlay(); syncRows(); }
+        if (next !== undefined) playTrack(next);
+        else { player.hidden = true; syncRows(); }
       });
     })();
 
